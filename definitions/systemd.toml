@@ -1,0 +1,264 @@
+name = "systemd"
+description = "Services, sleep, sessions and logs"
+
+[[file]]
+name = "logind"
+path = "/etc/systemd/logind.conf"
+comments = "defaults"
+format = "ini"
+description = "Sessions, the power button and the lid"
+documentation = "man logind.conf"
+dropins = ["/usr/lib/systemd/logind.conf.d", "/etc/systemd/logind.conf.d"]
+reload = ["systemctl", "try-reload-or-restart", "systemd-logind.service"]
+
+[file.keys."Login/KillUserProcesses"]
+description = "End everything a user started when they log out."
+kind = "bool"
+choices = ["yes", "no"]
+
+[file.keys."Login/HandlePowerKey"]
+description = "What the power button does."
+kind = "choice"
+choices = ["ignore", "poweroff", "reboot", "halt", "suspend", "hibernate", "hybrid-sleep", "suspend-then-hibernate", "lock"]
+
+[file.keys."Login/HandleLidSwitch"]
+description = "What closing the lid does."
+kind = "choice"
+choices = ["ignore", "poweroff", "reboot", "halt", "suspend", "hibernate", "hybrid-sleep", "suspend-then-hibernate", "lock"]
+
+[file.keys."Login/HandleLidSwitchExternalPower"]
+description = "What closing the lid does while the computer is charging. Like HandleLidSwitch when it is not set."
+
+[file.keys."Login/HandleLidSwitchDocked"]
+description = "What closing the lid does with a second screen or a docking station."
+kind = "choice"
+choices = ["ignore", "poweroff", "reboot", "halt", "suspend", "hibernate", "hybrid-sleep", "suspend-then-hibernate", "lock"]
+
+[file.keys."Login/IdleAction"]
+description = "What happens when nobody uses the computer for a while (IdleActionSec)."
+kind = "choice"
+choices = ["ignore", "poweroff", "reboot", "halt", "suspend", "hibernate", "hybrid-sleep", "suspend-then-hibernate", "lock"]
+
+[file.keys."Login/IdleActionSec"]
+description = "How long nobody has to use the computer before IdleAction."
+
+[file.keys."Login/InhibitDelayMaxSec"]
+description = "How long apps may hold up shutting down and sleeping."
+
+[file.keys."Login/RuntimeDirectorySize"]
+description = "The most a user can keep in /run/user, as a size or a part of the memory."
+
+[file.keys."Login/RemoveIPC"]
+description = "Remove shared memory and the like of a user who logs out."
+kind = "bool"
+choices = ["yes", "no"]
+
+[[file]]
+name = "journald"
+path = "/etc/systemd/journald.conf"
+comments = "defaults"
+format = "ini"
+description = "The log of the system"
+documentation = "man journald.conf"
+dropins = ["/usr/lib/systemd/journald.conf.d", "/etc/systemd/journald.conf.d"]
+reload = ["systemctl", "try-reload-or-restart", "systemd-journald.service"]
+early = true
+
+[file.keys."Journal/Storage"]
+description = "Where the log is kept: volatile is only until a restart."
+kind = "choice"
+choices = ["auto", "volatile", "persistent", "none"]
+
+[file.keys."Journal/Compress"]
+description = "Compress large entries."
+
+[file.keys."Journal/SystemMaxUse"]
+description = "The most room the log takes on the disk."
+
+[file.keys."Journal/SystemKeepFree"]
+description = "How much of the disk the log leaves free."
+
+[file.keys."Journal/RuntimeMaxUse"]
+description = "The most memory a volatile log takes."
+
+[file.keys."Journal/MaxRetentionSec"]
+description = "Older entries are removed, like 1month. 0: never."
+
+[file.keys."Journal/SyncIntervalSec"]
+description = "How often the log is written to the disk."
+
+[file.keys."Journal/RateLimitIntervalSec"]
+description = "The time in which one service may write RateLimitBurst entries."
+
+[file.keys."Journal/RateLimitBurst"]
+description = "More entries than this are left out."
+
+[[file]]
+name = "system"
+path = "/etc/systemd/system.conf"
+comments = "defaults"
+format = "ini"
+description = "The system manager"
+documentation = "man systemd-system.conf"
+dropins = ["/usr/lib/systemd/system.conf.d", "/etc/systemd/system.conf.d"]
+reload = ["systemctl", "daemon-reload"]
+effect = "Some settings only count for services that start later"
+early = true
+
+[file.keys."Manager/DefaultTimeoutStartSec"]
+description = "How long a service may take to start."
+
+[file.keys."Manager/DefaultTimeoutStopSec"]
+description = "How long a service may take to stop. This is what a slow shutdown waits for."
+
+[file.keys."Manager/DefaultLimitNOFILE"]
+description = "How many files a service can have open (normally:at most)."
+
+[[file]]
+name = "user"
+path = "/etc/systemd/user.conf"
+comments = "defaults"
+format = "ini"
+description = "The manager of what runs in a session"
+documentation = "man systemd-user.conf"
+dropins = ["/usr/lib/systemd/user.conf.d", "/etc/systemd/user.conf.d"]
+effect = "After logging in again"
+
+[file.keys."Manager/DefaultTimeoutStopSec"]
+description = "How long a service may take to stop."
+
+[[file]]
+name = "sleep"
+path = "/etc/systemd/sleep.conf"
+comments = "defaults"
+format = "ini"
+description = "Suspend and hibernate"
+documentation = "man systemd-sleep.conf"
+dropins = ["/usr/lib/systemd/sleep.conf.d", "/etc/systemd/sleep.conf.d"]
+effect = "The next time the computer sleeps"
+
+[file.keys."Sleep/AllowSuspend"]
+description = "The computer can suspend."
+kind = "bool"
+choices = ["yes", "no"]
+
+[file.keys."Sleep/AllowHibernation"]
+description = "The computer can hibernate."
+kind = "bool"
+choices = ["yes", "no"]
+
+[file.keys."Sleep/HibernateDelaySec"]
+description = "With suspend-then-hibernate: how long until it hibernates."
+
+[[file]]
+name = "resolved"
+path = "/etc/systemd/resolved.conf"
+comments = "defaults"
+format = "ini"
+description = "Looking up names on the network (DNS)"
+documentation = "man resolved.conf"
+dropins = ["/usr/lib/systemd/resolved.conf.d", "/etc/systemd/resolved.conf.d"]
+reload = ["systemctl", "try-reload-or-restart", "systemd-resolved.service"]
+
+[file.keys."Resolve/DNS"]
+description = "Servers to ask, with spaces between them. Empty: what the network says."
+
+[file.keys."Resolve/FallbackDNS"]
+description = "Servers to ask when nothing else says which."
+
+[file.keys."Resolve/Domains"]
+description = "Domains to try for names without one."
+
+[file.keys."Resolve/DNSSEC"]
+description = "Check that answers are genuine."
+
+[file.keys."Resolve/DNSOverTLS"]
+description = "Ask over an encrypted connection."
+
+[file.keys."Resolve/MulticastDNS"]
+description = "Names that end in .local."
+
+[file.keys."Resolve/LLMNR"]
+description = "Names of Windows computers nearby."
+
+[file.keys."Resolve/Cache"]
+description = "Remember answers."
+
+[[file]]
+name = "timesyncd"
+path = "/etc/systemd/timesyncd.conf"
+comments = "defaults"
+format = "ini"
+description = "Setting the clock over the internet"
+documentation = "man timesyncd.conf"
+dropins = ["/usr/lib/systemd/timesyncd.conf.d", "/etc/systemd/timesyncd.conf.d"]
+reload = ["systemctl", "try-reload-or-restart", "systemd-timesyncd.service"]
+
+[file.keys."Time/NTP"]
+description = "Time servers, with spaces between them."
+
+[file.keys."Time/FallbackNTP"]
+description = "Time servers when nothing else says which."
+
+[[file]]
+name = "networkd"
+path = "/etc/systemd/networkd.conf"
+comments = "defaults"
+format = "ini"
+description = "The network without NetworkManager (not used by SplashOS)"
+documentation = "man networkd.conf"
+dropins = ["/usr/lib/systemd/networkd.conf.d", "/etc/systemd/networkd.conf.d"]
+reload = ["systemctl", "try-reload-or-restart", "systemd-networkd.service"]
+
+[[file]]
+name = "oomd"
+path = "/etc/systemd/oomd.conf"
+comments = "defaults"
+format = "ini"
+description = "What ends when the memory is full"
+documentation = "man oomd.conf"
+dropins = ["/usr/lib/systemd/oomd.conf.d", "/etc/systemd/oomd.conf.d"]
+reload = ["systemctl", "try-reload-or-restart", "systemd-oomd.service"]
+
+[file.keys."OOM/SwapUsedLimit"]
+description = "Act when more of the swap than this is used."
+
+[file.keys."OOM/DefaultMemoryPressureLimit"]
+description = "Act when apps wait longer than this for memory."
+
+[[file]]
+name = "coredump"
+path = "/etc/systemd/coredump.conf"
+comments = "defaults"
+format = "ini"
+description = "What is kept of apps that crash"
+documentation = "man coredump.conf"
+dropins = ["/usr/lib/systemd/coredump.conf.d", "/etc/systemd/coredump.conf.d"]
+
+[file.keys."Coredump/Storage"]
+description = "Where the memory of a crashed app is kept."
+kind = "choice"
+choices = ["none", "external", "journal"]
+
+[file.keys."Coredump/MaxUse"]
+description = "The most room they take together."
+
+[[file]]
+name = "pstore"
+path = "/etc/systemd/pstore.conf"
+comments = "defaults"
+format = "ini"
+description = "What is kept when the system itself crashes"
+documentation = "man pstore.conf"
+dropins = ["/usr/lib/systemd/pstore.conf.d", "/etc/systemd/pstore.conf.d"]
+effect = "After a restart"
+
+[[file]]
+name = "journal-upload"
+path = "/etc/systemd/journal-upload.conf"
+comments = "defaults"
+format = "ini"
+description = "Sending the log to another computer"
+documentation = "man journal-upload.conf"
+dropins = ["/usr/lib/systemd/journal-upload.conf.d", "/etc/systemd/journal-upload.conf.d"]
+reload = ["systemctl", "try-restart", "systemd-journal-upload.service"]

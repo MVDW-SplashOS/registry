@@ -1,0 +1,8 @@
+name = "geoclue"
+description = "Finding out where the computer is"
+
+[[file]]
+path = "/etc/geoclue/geoclue.conf"
+format = "ini"
+dropins = ["/etc/geoclue/conf.d"]
+reload = ["systemctl", "try-restart", "geoclue.service"]

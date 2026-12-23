@@ -1,0 +1,27 @@
+name = "udev"
+description = "Noticing devices"
+
+[[file]]
+name = "udev"
+path = "/etc/udev/udev.conf"
+comments = "defaults"
+format = "ini"
+description = "The device manager"
+documentation = "man udev.conf"
+reload = ["udevadm", "control", "--reload"]
+early = true
+effect = "Some settings only count after a restart"
+
+[file.keys."udev_log"]
+description = "How much goes into the log."
+choices = ["err", "info", "debug"]
+
+[[file]]
+name = "iocost"
+path = "/etc/udev/iocost.conf"
+comments = "defaults"
+format = "ini"
+description = "Sharing a drive between apps"
+documentation = "man iocost.conf"
+dropins = ["/usr/lib/udev/iocost.conf.d", "/etc/udev/iocost.conf.d"]
+readonly = "The system reads it before changes are made at boot"

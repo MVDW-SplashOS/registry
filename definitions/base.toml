@@ -1,0 +1,103 @@
+name = "base"
+description = "Names, language and the login screen"
+
+[[file]]
+name = "hosts"
+path = "/etc/hosts"
+format = "words"
+description = "Names of computers that are not looked up: an address, then its names"
+documentation = "man hosts"
+effect = "At once"
+
+[[file]]
+name = "nsswitch"
+path = "/etc/nsswitch.conf"
+format = "colon"
+description = "Where users, groups and names are looked up, in this order"
+documentation = "man nsswitch.conf"
+effect = "For programs that start later"
+
+[[file]]
+name = "environment"
+path = "/etc/environment"
+format = "ini"
+description = "Variables for everybody who logs in"
+effect = "After logging in again"
+
+[[file]]
+name = "locale"
+path = "/etc/locale.conf"
+format = "ini"
+description = "Language, and how dates and numbers look"
+documentation = "man locale.conf"
+readonly = "The system reads it before changes are made at boot"
+
+[[file]]
+name = "hostname"
+path = "/etc/hostname"
+format = "lines"
+description = "The name of this computer"
+readonly = "Change the name in Settings › About"
+
+[[file]]
+name = "console"
+path = "/etc/vconsole.conf"
+format = "ini"
+description = "The keyboard of the text console"
+readonly = "Change the keyboard in Settings › Keyboard"
+
+[[file]]
+name = "greetd"
+path = "/etc/greetd/config.toml"
+format = "ini"
+description = "The login screen"
+readonly = "Automatic login is in Settings › Accounts"
+
+[[file]]
+name = "fstab"
+path = "/etc/fstab"
+format = "words"
+description = "Drives that are there from the start"
+readonly = "It is read before changes are made at boot; Settings › Disks has the drives"
+
+[[file]]
+name = "limits"
+path = "/etc/limits"
+format = "words"
+description = "Limits for users"
+readonly = "SplashOS does not use this file; see /system/systemd"
+
+[[file]]
+name = "ld.so"
+path = "/etc/ld.so.conf"
+format = "lines"
+description = "Where libraries are"
+readonly = "A part of the image"
+
+[[file]]
+name = "modules-load"
+path = "/etc/modules-load.d/fuse.conf"
+format = "lines"
+description = "Drivers that are always loaded"
+readonly = "A part of the image"
+
+[[file]]
+name = "modprobe"
+path = "/etc/modprobe.d/usb.conf"
+format = "words"
+description = "How drivers are loaded"
+readonly = "A part of the image"
+
+[[file]]
+name = "os-release"
+path = "/etc/os-release"
+format = "ini"
+description = "The version of SplashOS"
+readonly = "A part of the image"
+
+[[file]]
+name = "pulse"
+path = "/etc/pulse/client.conf"
+format = "ini"
+description = "How apps find the sound server"
+effect = "For apps that start later"

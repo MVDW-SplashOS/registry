@@ -1,0 +1,19 @@
+[Unit]
+Description=System settings changed in the registry
+Documentation=https://github.com/MVDW-SplashOS/registry
+DefaultDependencies=no
+RequiresMountsFor=/var/lib/splashos
+# the image's kernel parameters first
+After=systemd-sysctl.service systemd-remount-fs.service
+# then who reads the files
+Before=sysinit.target systemd-resolved.service systemd-timesyncd.service systemd-networkd.service systemd-oomd.service systemd-pstore.service shutdown.target
+Conflicts=shutdown.target
+ConditionPathExists=/var/lib/splashos/registry/changes.json
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/registry apply
+
+[Install]
+WantedBy=sysinit.target

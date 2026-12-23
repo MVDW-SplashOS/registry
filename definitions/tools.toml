@@ -1,0 +1,75 @@
+name = "tools"
+description = "Programs for the terminal"
+
+[[file]]
+name = "mke2fs"
+path = "/etc/mke2fs.conf"
+format = "ini"
+description = "Formatting drives as ext4"
+effect = "The next time it runs"
+documentation = "man mke2fs.conf"
+
+[[file]]
+name = "e2scrub"
+path = "/etc/e2scrub.conf"
+format = "ini"
+description = "Checking drives now and then"
+effect = "The next time it runs"
+documentation = "man e2scrub.conf"
+
+[[file]]
+name = "man"
+path = "/etc/man_db.conf"
+format = "words"
+description = "Where manual pages are"
+effect = "The next time it runs"
+documentation = "man manpath"
+
+[[file]]
+name = "pip"
+path = "/etc/pip.conf"
+format = "ini"
+description = "Installing Python packages"
+effect = "The next time it runs"
+
+[[file]]
+name = "yt-dlp"
+path = "/etc/yt-dlp.conf"
+format = "lines"
+description = "Downloading videos"
+effect = "The next time it runs"
+
+[[file]]
+name = "gprofng"
+path = "/etc/gprofng.rc"
+format = "lines"
+description = "Measuring how fast programs are"
+effect = "The next time it runs"
+
+[[file]]
+name = "xattr"
+path = "/etc/xattr.conf"
+format = "words"
+description = "What is copied along with a file"
+effect = "The next time it runs"
+
+[[file]]
+name = "netconfig"
+path = "/etc/netconfig"
+format = "lines"
+description = "Networks for RPC programs"
+effect = "The next time it runs"
+
+[[file]]
+name = "bindresvport"
+path = "/etc/bindresvport.blacklist"
+format = "lines"
+description = "Ports that RPC programs leave alone"
+effect = "The next time it runs"
+
+[[file]]
+name = "gtk3-multipress"
+path = "/etc/gtk-3.0/im-multipress.conf"
+format = "ini"
+description = "Typing with the number keys in older apps"
+effect = "The next time it runs"

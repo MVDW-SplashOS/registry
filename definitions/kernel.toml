@@ -1,0 +1,198 @@
+# What the kernel does not say about its own parameters (/proc/sys).
+
+["kernel.panic"]
+description = "Seconds until the computer restarts after a crash of the kernel. 0: it stays like that."
+kind = "integer"
+
+["kernel.panic_on_oops"]
+description = "1: an error in the kernel stops the whole computer."
+kind = "integer"
+min = 0
+max = 1
+
+["kernel.sysrq"]
+description = "What the SysRq key can do. 0: nothing, 1: everything, or a sum of parts."
+kind = "integer"
+min = 0
+
+["kernel.dmesg_restrict"]
+description = "1: only administrators read the log of the kernel."
+kind = "integer"
+min = 0
+max = 1
+
+["kernel.kptr_restrict"]
+description = "Hide addresses in the memory of the kernel. 2: from everybody."
+kind = "integer"
+min = 0
+max = 2
+
+["kernel.unprivileged_bpf_disabled"]
+description = "1 and 2: only administrators can load BPF programs. 1 cannot be undone until a restart."
+kind = "integer"
+min = 0
+max = 2
+
+["kernel.perf_event_paranoid"]
+description = "What users can measure with perf. Higher: less."
+kind = "integer"
+
+["kernel.randomize_va_space"]
+description = "Put programs at random places in the memory, which makes attacks harder. 2: everything."
+kind = "integer"
+min = 0
+max = 2
+
+["kernel.nmi_watchdog"]
+description = "Notice when the kernel hangs. Off saves some power."
+kind = "integer"
+min = 0
+max = 1
+
+["kernel.pid_max"]
+description = "The highest number of a process."
+kind = "integer"
+
+["kernel.hostname"]
+description = "The name of this computer until it restarts. Settings › About has the one that stays."
+
+["kernel.core_pattern"]
+description = "What happens with the memory of a program that crashes."
+
+["vm.swappiness"]
+description = "How soon memory goes to the swap. 0: only when it must, 100: as soon as files, up to 200 for a fast (compressed) swap."
+kind = "integer"
+min = 0
+max = 200
+
+["vm.dirty_ratio"]
+description = "The part of the memory (%) with unsaved data at which programs have to wait for the disk."
+kind = "integer"
+min = 0
+max = 100
+
+["vm.dirty_background_ratio"]
+description = "The part of the memory (%) with unsaved data at which it is written to the disk."
+kind = "integer"
+min = 0
+max = 100
+
+["vm.vfs_cache_pressure"]
+description = "How soon the kernel forgets names of files. Less than 100: it remembers them longer."
+kind = "integer"
+min = 0
+
+["vm.overcommit_memory"]
+description = "0: programs may ask for somewhat more memory than there is, 1: always, 2: never."
+kind = "integer"
+min = 0
+max = 2
+
+["vm.max_map_count"]
+description = "How many pieces of memory a program can have. Some games need a lot."
+kind = "integer"
+min = 0
+
+["vm.compact_memory"]
+description = "Writing 1 tidies the memory."
+
+["fs.file-max"]
+description = "How many files can be open in all."
+kind = "integer"
+min = 0
+
+["fs.inotify.max_user_watches"]
+description = "How many files the apps of a user can watch for changes. Code editors need many."
+kind = "integer"
+min = 0
+
+["fs.inotify.max_user_instances"]
+description = "How many apps of a user can watch files."
+kind = "integer"
+min = 0
+
+["fs.protected_hardlinks"]
+description = "1: users can only make hard links to their own files."
+kind = "integer"
+min = 0
+max = 1
+
+["fs.protected_symlinks"]
+description = "1: links in shared folders like /tmp are only followed when they can be trusted."
+kind = "integer"
+min = 0
+max = 1
+
+["fs.suid_dumpable"]
+description = "Keep the memory of crashed programs with special rights. 2: only for administrators."
+kind = "integer"
+min = 0
+max = 2
+
+["net.ipv4.ip_forward"]
+description = "Pass on traffic between networks, as a router does."
+kind = "integer"
+min = 0
+max = 1
+
+["net.ipv4.tcp_congestion_control"]
+description = "How fast to send. net.ipv4.tcp_available_congestion_control has what is possible."
+
+["net.ipv4.tcp_syncookies"]
+description = "Stay reachable when somebody opens very many connections."
+kind = "integer"
+min = 0
+max = 2
+
+["net.ipv4.tcp_fastopen"]
+description = "Send data while a connection is opened. 1: as a client, 2: as a server, 3: both."
+kind = "integer"
+
+["net.ipv4.icmp_echo_ignore_all"]
+description = "1: this computer does not answer to ping."
+kind = "integer"
+min = 0
+max = 1
+
+["net.ipv4.icmp_echo_ignore_broadcasts"]
+description = "1: it does not answer to a ping to everybody."
+kind = "integer"
+min = 0
+max = 1
+
+["net.ipv4.ip_default_ttl"]
+description = "How many routers a packet can pass."
+kind = "integer"
+min = 1
+max = 255
+
+["net.ipv6.conf.all.disable_ipv6"]
+description = "1: no IPv6 on any network."
+kind = "integer"
+min = 0
+max = 1
+
+["net.ipv6.conf.all.use_tempaddr"]
+description = "Use addresses that change, so that websites recognise this computer less. 2: prefer them."
+kind = "integer"
+min = -1
+max = 2
+
+["net.ipv4.conf.all.rp_filter"]
+description = "Drop packets that came in the wrong way. 1: strict, 2: loose."
+kind = "integer"
+min = 0
+max = 2
+
+["net.core.somaxconn"]
+description = "How many connections can wait for a program."
+kind = "integer"
+min = 0
+
+["net.core.default_qdisc"]
+description = "How packets wait for their turn, for networks that start later."
+
+["net.core.netdev_max_backlog"]
+description = "How many packets that came in can wait."
+kind = "integer"
+min = 0

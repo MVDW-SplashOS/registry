@@ -1,0 +1,7 @@
+name = "libblockdev"
+description = "Which libraries work on drives"
+
+[[file]]
+path = "/etc/libblockdev/3/conf.d/00-default.cfg"
+format = "ini"
+reload = ["systemctl", "try-restart", "udisks2.service"]

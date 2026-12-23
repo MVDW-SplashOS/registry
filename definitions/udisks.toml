@@ -1,0 +1,8 @@
+name = "udisks"
+description = "Drives and USB sticks"
+
+[[file]]
+path = "/etc/udisks2/udisks2.conf"
+format = "ini"
+documentation = "man udisks2.conf"
+reload = ["systemctl", "try-restart", "udisks2.service"]

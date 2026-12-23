@@ -1,0 +1,25 @@
+[package]
+name = "splash-registry"
+version = "0.1.0"
+edition = "2021"
+description = "One tree for the settings of a SplashOS system: configuration files, kernel parameters and the desktop's settings"
+license = "GPL-3.0-only"
+
+[[bin]]
+name = "registry"
+path = "src/main.rs"
+
+[lib]
+name = "splash_registry"
+path = "src/lib.rs"
+
+[dependencies]
+gio = { version = "0.20", features = ["v2_74"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = { version = "1", default-features = false, features = ["parse", "serde", "std"] }
+libc = "0.2"
+
+[profile.release]
+lto = true
+strip = true

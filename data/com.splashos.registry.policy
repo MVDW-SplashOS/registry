@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>SplashOS</vendor>
+  <vendor_url>https://splashos.com</vendor_url>
+  <!-- kept for the program that asked (Settings), not for others -->
+  <action id="com.splashos.registry">
+    <description>Change settings of the system and the kernel</description>
+    <message>Authentication is required to change a system setting</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/registry</annotate>
+  </action>
+</policyconfig>

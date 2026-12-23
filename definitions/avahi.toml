@@ -1,0 +1,8 @@
+name = "avahi"
+description = "Finding printers and computers nearby"
+
+[[file]]
+path = "/etc/avahi/avahi-daemon.conf"
+format = "ini"
+documentation = "man avahi-daemon.conf"
+reload = ["systemctl", "try-restart", "avahi-daemon.service"]

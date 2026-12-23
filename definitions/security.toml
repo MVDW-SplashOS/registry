@@ -1,0 +1,51 @@
+name = "security"
+description = "Passwords, logging in and limits"
+
+[[file]]
+name = "faillock"
+path = "/etc/security/faillock.conf"
+format = "ini"
+description = "Wrong passwords: how many are allowed"
+effect = "Only for programs whose PAM rules use pam_faillock"
+
+[[file]]
+name = "pwquality"
+path = "/etc/security/pwquality.conf"
+comments = "defaults"
+format = "ini"
+description = "What a new password must be like"
+documentation = "man pwquality.conf"
+dropins = ["/etc/security/pwquality.conf.d"]
+effect = "For the next new password; /etc/pam.d/system-password goes first"
+
+[[file]]
+name = "pwhistory"
+path = "/etc/security/pwhistory.conf"
+comments = "defaults"
+format = "ini"
+description = "Old passwords that cannot be used again"
+effect = "Only for programs whose PAM rules use pam_pwhistory"
+
+[[file]]
+name = "login.defs"
+path = "/etc/login.defs"
+format = "words"
+description = "New accounts and passwords"
+documentation = "man login.defs"
+effect = "For new accounts and passwords"
+
+[[file]]
+name = "useradd"
+path = "/etc/default/useradd"
+format = "ini"
+description = "What a new account gets"
+documentation = "man useradd"
+effect = "For new accounts"
+
+[[file]]
+name = "limits"
+path = "/etc/security/limits.conf"
+format = "words"
+description = "How much a user or a group can use: who, then hard or soft, what and how much"
+documentation = "man limits.conf"
+effect = "After logging in again"

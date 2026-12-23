@@ -1,0 +1,40 @@
+name = "cups"
+description = "Printing"
+
+[[file]]
+name = "cupsd"
+path = "/etc/cups/cupsd.conf"
+format = "words"
+description = "The print server"
+documentation = "man cupsd.conf"
+reload = ["systemctl", "try-restart", "cups.service"]
+
+[[file]]
+name = "cups-files"
+path = "/etc/cups/cups-files.conf"
+format = "words"
+description = "Files and users of the print server"
+documentation = "man cups-files.conf"
+reload = ["systemctl", "try-restart", "cups.service"]
+
+[[file]]
+name = "cups-browsed"
+path = "/etc/cups/cups-browsed.conf"
+format = "words"
+description = "Adding printers of the network by itself"
+documentation = "man cups-browsed.conf"
+reload = ["systemctl", "try-restart", "cups-browsed.service"]
+
+[[file]]
+name = "client"
+path = "/etc/cups/client.conf"
+format = "words"
+description = "Which print server apps use"
+documentation = "man client.conf"
+
+[[file]]
+name = "snmp"
+path = "/etc/cups/snmp.conf"
+format = "words"
+description = "Finding printers on the network"
+documentation = "man snmp.conf"

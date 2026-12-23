@@ -1,0 +1,8 @@
+name = "upower"
+description = "Battery levels and what happens when it is empty"
+
+[[file]]
+path = "/etc/UPower/UPower.conf"
+format = "ini"
+dropins = ["/etc/UPower/UPower.conf.d"]
+reload = ["systemctl", "try-restart", "upower.service"]

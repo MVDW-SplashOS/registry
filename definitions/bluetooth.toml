@@ -1,0 +1,26 @@
+name = "bluetooth"
+description = "Bluetooth and its devices"
+
+[[file]]
+name = "main"
+path = "/etc/bluetooth/main.conf"
+format = "ini"
+description = "The adapter: its name, pairing and power"
+reload = ["systemctl", "try-restart", "bluetooth.service"]
+effect = "At once; connected devices are disconnected for a moment"
+
+[[file]]
+name = "input"
+path = "/etc/bluetooth/input.conf"
+format = "ini"
+description = "Keyboards, mice and game controllers"
+reload = ["systemctl", "try-restart", "bluetooth.service"]
+effect = "At once; connected devices are disconnected for a moment"
+
+[[file]]
+name = "network"
+path = "/etc/bluetooth/network.conf"
+format = "ini"
+description = "Internet over Bluetooth"
+reload = ["systemctl", "try-restart", "bluetooth.service"]
+effect = "At once; connected devices are disconnected for a moment"

@@ -1,0 +1,36 @@
+name = "networkmanager"
+description = "Wi-Fi and other networks"
+
+[[file]]
+path = "/etc/NetworkManager/NetworkManager.conf"
+format = "ini"
+documentation = "man NetworkManager.conf"
+dropins = ["/usr/lib/NetworkManager/conf.d", "/etc/NetworkManager/conf.d"]
+reload = ["systemctl", "try-reload-or-restart", "NetworkManager.service"]
+effect = "Some settings only count after a restart"
+
+[file.keys."main/dns"]
+description = "Who looks up names."
+choices = ["default", "dnsmasq", "systemd-resolved", "none"]
+
+[file.keys."connectivity/enabled"]
+description = "Check whether there really is internet."
+choices = ["true", "false"]
+
+[file.keys."device/wifi.scan-rand-mac-address"]
+description = "Look for Wi-Fi networks with an address that changes, so that this computer is not recognised."
+kind = "bool"
+choices = ["yes", "no"]
+default = "yes"
+
+[file.keys."connection/wifi.cloned-mac-address"]
+description = "The address this computer shows to Wi-Fi networks. random: another one each time; stable: another one for each network."
+choices = ["preserve", "permanent", "random", "stable"]
+
+[file.keys."connection/wifi.powersave"]
+description = "Save power on Wi-Fi. 2: off, 3: on."
+choices = ["0", "1", "2", "3"]
+
+[file.keys."logging/level"]
+description = "How much goes into the log."
+choices = ["ERR", "WARN", "INFO", "DEBUG", "TRACE"]
